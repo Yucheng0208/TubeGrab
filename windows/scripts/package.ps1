@@ -32,10 +32,14 @@ $lines = @(Get-ChildItem $stage -Recurse -File | ForEach-Object { 'Delete "$INST
 $lines += Get-ChildItem $stage -Recurse -Directory | Sort-Object { $_.FullName.Length } -Descending | ForEach-Object { 'RMDir "$INSTDIR\' + $_.FullName.Substring($stage.Length + 1).Replace("/", "\") + '"' }
 [IO.File]::WriteAllLines($list, $lines)
 
+# 授權頁要有 BOM，NSIS 才會當成 UTF-8，否則中文姓名會變成亂碼
+$license = Join-Path $root "build/windows/license.txt"
+[IO.File]::WriteAllText($license, ([IO.File]::ReadAllText("$root/LICENSE") -replace "\r?\n", "`r`n"), [Text.UTF8Encoding]::new($true))
+
 $makensis = (Get-Command makensis -ErrorAction SilentlyContinue).Source
 if (-not $makensis) { $makensis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe" }
 $v = ($Version -split "[^0-9]+" | Where-Object { $_ }) + @("0", "0", "0", "0")
-& $makensis -V2 -INPUTCHARSET UTF8 "-DVERSION=$Version" "-DVERSION4=$($v[0..3] -join '.')" "-DSOURCE=$stage" "-DFILELIST=$list" `
+& $makensis -V2 -INPUTCHARSET UTF8 "-DVERSION=$Version" "-DVERSION4=$($v[0..3] -join '.')" "-DSOURCE=$stage" "-DFILELIST=$list" "-DLICENSE=$license" `
     "-DICON=$root/windows/TubeGrab/Assets/AppIcon.ico" "-DOUTPUT=$dist/$name-Setup.exe" "$root/windows/installer/TubeGrab.nsi"
 Check "makensis"
 
