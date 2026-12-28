@@ -85,4 +85,31 @@ public class UiTests
         DownloadManager.Shared.Tasks.Reset([]);
         w.Close();
     }
+
+    [AvaloniaFact]
+    public async Task SheetsAndOptions()
+    {
+        var w = new MainWindow();
+        w.Show();
+        AppRouter.Shared.OpenBatch(text: "周杰倫 - 晴天\n告白氣球 / 周杰倫"); await Shot(w, "60-list-sheet");
+        Assert.NotNull(MainWindow.Sheet.Peek);
+        w.KeyPressQwerty(Avalonia.Input.PhysicalKey.Escape, Avalonia.Input.RawInputModifiers.None); await Settle();
+        Assert.Null(MainWindow.Sheet.Peek);
+        var c = UpdateChecker.Shared;
+        c.Current.Value = new(UpdateChecker.Kind.Available, new("1.1", "TubeGrab 1.1", "## 新功能\n- **粗體** 與 `code`\n- 第二項", "https://example.com", "https://example.com/a.exe", DateTimeOffset.UnixEpoch));
+        c.ShowSheet.Value = true; await Shot(w, "61-update-sheet");
+        c.ShowSheet.Value = false; c.Current.Value = new(UpdateChecker.Kind.Idle);
+        FillSampleData();
+        PageStores.NewDownload.Options.Value = new() { Kind = MediaKind.Audio, Lyrics = new() { Enabled = true } };
+        AppRouter.Shared.Go(SidebarItem.New); await Shot(w, "62-audio-lyrics");
+        S.Theme.Value = AccentTheme.Custom; AppRouter.Shared.Go(SidebarItem.Appearance); await Shot(w, "63-custom");
+        S.Theme.Value = AccentTheme.Ruby; S.UseBrowserCookies.Value = true; AppRouter.Shared.Go(SidebarItem.Settings); await Settle();
+        foreach (var sv in w.GetVisualDescendants().OfType<ScrollViewer>()) sv.Offset = new Vector(0, 500);
+        await Shot(w, "64-cookies");
+        (w.Width, w.Height) = (520, 800); await Settle();
+        w.KeyPressQwerty(Avalonia.Input.PhysicalKey.S, Avalonia.Input.RawInputModifiers.Control | Avalonia.Input.RawInputModifiers.Shift); await Shot(w, "65-overlay-sidebar");
+        S.UseBrowserCookies.Value = false;
+        DownloadManager.Shared.Tasks.Reset([]);
+        w.Close();
+    }
 }
