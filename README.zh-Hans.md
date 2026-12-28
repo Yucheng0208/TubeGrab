@@ -4,6 +4,8 @@
 
 TubeGrab 是一个用 Swift 与 SwiftUI 制作的 macOS 视频与音乐下载工具。介面设计得很简单：粘贴链接或输入歌名，选一选就能下载。这是一个教学范例项目，示范如何把 yt-dlp、ffmpeg 等开源工具包装成好用的 Mac App。
 
+同一个版本号也提供 **Windows 版**（C# 与 Avalonia），介面与功能和 macOS 版相同，请看 [Windows 安装方式](#windows)。
+
 > **免责声明**
 >
 > 本项目仅供教学与程序范例用途。请只下载你本人拥有著作权、已取得授权，或明确允许下载的内容（例如创用 CC、公有领域、你自己上传的视频）。下载 YouTube、Spotify、Apple Music、KKBOX 等平台的内容可能违反其服务条款及当地著作权法。
@@ -43,6 +45,8 @@ TubeGrab 是一个用 Swift 与 SwiftUI 制作的 macOS 视频与音乐下载工
 
 ## 下载与安装
 
+### macOS
+
 1. 到本项目的 [Releases](../../releases) 页面下载 `TubeGrab-版本-macOS.dmg`（或 `.zip`）。
 2. 打开 `.dmg`，把 **TubeGrab** 拖到 **Applications（应用程序）** 文件夹。
 3. 第一次打开：在「应用程序」文件夹对 TubeGrab **按右键，选「打开」，再按一次「打开」**。
@@ -57,11 +61,28 @@ TubeGrab 是一个用 Swift 与 SwiftUI 制作的 macOS 视频与音乐下载工
 
 **更新版本**：下载新版 `.dmg` 后，把 TubeGrab 拖到「应用程序」取代旧版即可，设置会保留。
 
+### Windows
+
+1. 到本项目的 [Releases](../../releases) 页面下载 `TubeGrab-版本-Windows-x64-Setup.exe`；不想安装可以改下载 `.zip`，解压后运行 `TubeGrab.exe`。
+2. 运行安装程序。只会安装到当前用户账户，不需要管理员权限。
+3. 程序没有购买数字签名，如果出现「Windows 已保护你的电脑」，请点 **更多信息**，再点 **仍要运行**。
+
+**系统需求**：64 位的 Windows 10（1809）以上或 Windows 11，不必另外安装 .NET。
+
+**更新版本**：关闭 TubeGrab 后运行新版安装程序即可，设置会保留。
+
+和 macOS 版不同的地方：
+
+- 快捷键用 `Ctrl` 代替 `Command`；收起侧栏是 `Ctrl Shift S`。
+- 画质提升使用显卡的 H.264 硬件编码（NVIDIA、Intel、AMD），没有时改用处理器。
+- 使用浏览器的 YouTube 登录时建议选 **Firefox**：Windows 上的 Chrome 与 Edge 会锁住并加密登录数据，其他程序通常读不到。
+
 ## 第一次使用
 
 1. 打开 TubeGrab。若画面上方出现「需要安装下载工具」，按 **一键安装**，等待 1 到 3 分钟。
    - 有 Homebrew 的电脑会自动执行 `brew install yt-dlp ffmpeg deno`。
    - 没有 Homebrew 时，会从官方发布页下载可执行文件到 `~/Library/Application Support/TubeGrab/bin`。
+   - Windows：从官方发布页下载到 `%LOCALAPPDATA%\TubeGrab\bin`。
 2. 到 **外观** 选择喜欢的显示模式、配色与字体大小。
 3. 到 **偏好设置** 选择界面语言与下载保存位置（默认为「下载项目」文件夹）。
 
@@ -264,6 +285,43 @@ open Package.swift
 
 会在 `dist/` 产生 `TubeGrab-1.1-macOS.dmg`、`TubeGrab-1.1-macOS.zip` 与 `SHA256SUMS.txt`（`dist/` 已加入 `.gitignore`）。每次发布请使用更大的版本号，App 的检查更新才会通知使用者。
 
+### Windows 版
+
+程序在 `windows/`，需要 [.NET 10 SDK](https://dotnet.microsoft.com/download)；制作安装程序另需 [NSIS 3](https://nsis.sourceforge.io/)。
+
+运行：
+
+```bash
+dotnet run --project windows/TubeGrab
+```
+
+测试（没有安装 yt-dlp 与 ffmpeg 时会跳过下载测试）：
+
+```bash
+dotnet test windows/TubeGrab.Tests
+```
+
+打包，在 `dist/` 生成安装程序、`.zip` 与 `SHA256SUMS-Windows.txt`。版本号请和 macOS 版使用同一个：
+
+```powershell
+./windows/scripts/package.ps1 1.0
+```
+
+```text
+windows/
+  TubeGrab/Core/                设置、翻译、数据类型、画面更新机制
+  TubeGrab/Services/            yt-dlp、ffmpeg、歌单、歌词、下载等功能
+  TubeGrab/Media/               视频与试听播放器（libVLC）
+  TubeGrab/UI/                  主题、共用组件、主窗口
+  TubeGrab/Pages/               各个页面
+  TubeGrab/Assets/              翻译、说明内容、图标、字体
+  TubeGrab.Tests/               功能与画面测试
+  installer/                    安装程序
+  scripts/                      打包与安装测试
+```
+
+推送 `windows/` 的变更时，GitHub Actions 会在 Windows 上运行测试、打包，并实际安装与启动一次；安装文件可在该次运行的 Artifacts 下载。
+
 ### 更换 App 图示
 
 把新图片存成 `assets/logo-source.png`（任何背景都可以，会自动找出圆角方块并去除背景与光晕），然后执行：
@@ -325,6 +383,8 @@ Sources/TubeGrab/
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Unlicense | 视频解析与下载 |
 | [FFmpeg](https://ffmpeg.org/) | LGPL / GPL | 影音处理 |
 | [Deno](https://deno.com/) | MIT | yt-dlp 的 JavaScript 执行环境 |
+| [Avalonia](https://avaloniaui.net/) | MIT | Windows 版界面 |
+| [libVLC](https://www.videolan.org/vlc/libvlc.html) · [LibVLCSharp](https://code.videolan.org/videolan/LibVLCSharp) | LGPL | Windows 版播放器 |
 | [LRCLIB](https://lrclib.net/) | 开放数据 | 歌词数据库 |
 | iTunes Search API | Apple | 歌曲信息参考 |
 

@@ -4,6 +4,8 @@
 
 TubeGrab is a macOS video and music downloader built with Swift and SwiftUI. The interface is kept simple: paste a link or type a song name, pick your options, and download. It is an educational sample project showing how to wrap open-source tools such as yt-dlp and ffmpeg in an easy-to-use Mac app.
 
+A **Windows version** (C# and Avalonia) with the same interface, features and version number is also available; see [Windows](#windows).
+
 > **Disclaimer**
 >
 > This project is for educational and demonstration purposes only. Only download content you own, are authorized to download, or that is explicitly allowed to be downloaded (for example Creative Commons, public domain, or videos you uploaded yourself). Downloading content from YouTube, Spotify, Apple Music, KKBOX and similar platforms may violate their terms of service and local copyright law.
@@ -43,6 +45,8 @@ TubeGrab is a macOS video and music downloader built with Swift and SwiftUI. The
 
 ## Download and install
 
+### macOS
+
 1. Download `TubeGrab-<version>-macOS.dmg` (or `.zip`) from the [Releases](../../releases) page.
 2. Open the `.dmg` and drag **TubeGrab** into **Applications**.
 3. First launch: in Applications, **right-click TubeGrab, choose Open, then click Open again**.
@@ -57,11 +61,28 @@ TubeGrab is a macOS video and music downloader built with Swift and SwiftUI. The
 
 **Updating:** download the new `.dmg` and drag TubeGrab into Applications to replace the old version. Your settings are kept.
 
+### Windows
+
+1. Download `TubeGrab-<version>-Windows-x64-Setup.exe` from the [Releases](../../releases) page. If you'd rather not install it, download the `.zip`, extract it and run `TubeGrab.exe`.
+2. Run the installer. It installs for your user account only and needs no administrator rights.
+3. The app isn't code-signed. If you see "Windows protected your PC", click **More info**, then **Run anyway**.
+
+**Requirements:** 64-bit Windows 10 (1809) or later, or Windows 11. You don't need to install .NET.
+
+**Updating:** close TubeGrab and run the new installer. Your settings are kept.
+
+What differs from the macOS version:
+
+- Shortcuts use `Ctrl` instead of `Command`; collapse the sidebar with `Ctrl Shift S`.
+- Upscaling uses the graphics card's H.264 encoder (NVIDIA, Intel or AMD), or the processor if there is none.
+- For your browser's YouTube sign-in, **Firefox** is recommended: Chrome and Edge on Windows lock and encrypt their sign-in data, so other apps usually can't read it.
+
 ## First launch
 
 1. Open TubeGrab. If you see "First run: download tools are needed" at the top, click **Install** and wait 1 to 3 minutes.
    - With Homebrew installed, it runs `brew install yt-dlp ffmpeg deno`.
    - Without Homebrew, it downloads the tools from their official release pages into `~/Library/Application Support/TubeGrab/bin`.
+   - On Windows, it downloads them from their official release pages into `%LOCALAPPDATA%\TubeGrab\bin`.
 2. In **Appearance**, choose your preferred mode, colors and text size.
 3. In **Preferences**, choose the interface language and where downloads are saved (your Downloads folder by default).
 
@@ -264,6 +285,43 @@ open Package.swift
 
 This creates `TubeGrab-1.1-macOS.dmg`, `TubeGrab-1.1-macOS.zip` and `SHA256SUMS.txt` in `dist/` (ignored by git). Use a higher version number for every release so the app's update check can notify users.
 
+### Windows version
+
+The code is in `windows/` and needs the [.NET 10 SDK](https://dotnet.microsoft.com/download), plus [NSIS 3](https://nsis.sourceforge.io/) to build the installer.
+
+Run it:
+
+```bash
+dotnet run --project windows/TubeGrab
+```
+
+Test it (download tests are skipped if yt-dlp and ffmpeg aren't installed):
+
+```bash
+dotnet test windows/TubeGrab.Tests
+```
+
+Package it. This creates the installer, a `.zip` and `SHA256SUMS-Windows.txt` in `dist/`. Use the same version number as the macOS version:
+
+```powershell
+./windows/scripts/package.ps1 1.0
+```
+
+```text
+windows/
+  TubeGrab/Core/                Settings, translations, data types, UI updates
+  TubeGrab/Services/            yt-dlp, ffmpeg, playlists, lyrics, downloads
+  TubeGrab/Media/               Video player and song previews (libVLC)
+  TubeGrab/UI/                  Theme, shared components, main window
+  TubeGrab/Pages/               Page views
+  TubeGrab/Assets/              Translations, help text, icons, fonts
+  TubeGrab.Tests/               Feature and page tests
+  installer/                    Installer
+  scripts/                      Packaging and install test
+```
+
+When changes to `windows/` are pushed, GitHub Actions runs the tests on Windows, builds the package, then installs and starts it once. The installer can be downloaded from that run's artifacts.
+
 ### Changing the app icon
 
 Save the new image as `assets/logo-source.png` (any background works; the rounded square is detected and the background and glow are removed), then run:
@@ -325,6 +383,8 @@ Sources/TubeGrab/
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Unlicense | Reading and downloading videos |
 | [FFmpeg](https://ffmpeg.org/) | LGPL / GPL | Audio and video processing |
 | [Deno](https://deno.com/) | MIT | JavaScript runtime for yt-dlp |
+| [Avalonia](https://avaloniaui.net/) | MIT | Windows interface |
+| [libVLC](https://www.videolan.org/vlc/libvlc.html) · [LibVLCSharp](https://code.videolan.org/videolan/LibVLCSharp) | LGPL | Windows player |
 | [LRCLIB](https://lrclib.net/) | Open data | Lyrics database |
 | iTunes Search API | Apple | Song info for reference |
 

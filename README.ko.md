@@ -4,6 +4,8 @@
 
 TubeGrab은 Swift와 SwiftUI로 만든 macOS용 영상·음악 다운로더입니다. 주소를 붙여넣거나 곡명을 입력하고 고르기만 하면 다운로드할 수 있도록 화면을 단순하게 만들었습니다. yt-dlp, ffmpeg 같은 오픈소스 도구를 사용하기 쉬운 Mac 앱으로 감싸는 방법을 보여 주는 학습용 예제 프로젝트입니다.
 
+같은 버전 번호의 **Windows 버전**(C#과 Avalonia)도 있으며, 화면과 기능은 macOS 버전과 같습니다. [Windows](#windows)를 참고하세요.
+
 > **면책 조항**
 >
 > 이 프로젝트는 교육 및 예제 용도로만 제공됩니다. 본인이 저작권을 가지고 있거나, 허가를 받았거나, 다운로드가 명시적으로 허용된 콘텐츠(크리에이티브 커먼즈, 퍼블릭 도메인, 직접 업로드한 영상 등)만 다운로드하세요. YouTube, Spotify, Apple Music, KKBOX 등의 콘텐츠를 다운로드하는 것은 각 서비스의 이용 약관과 해당 지역의 저작권법을 위반할 수 있습니다.
@@ -43,6 +45,8 @@ TubeGrab은 Swift와 SwiftUI로 만든 macOS용 영상·음악 다운로더입�
 
 ## 다운로드 및 설치
 
+### macOS
+
 1. [Releases](../../releases) 페이지에서 `TubeGrab-버전-macOS.dmg`(또는 `.zip`)를 다운로드합니다.
 2. `.dmg`를 열고 **TubeGrab**을 **응용 프로그램** 폴더로 끌어다 놓습니다.
 3. 처음 실행할 때는 응용 프로그램 폴더에서 TubeGrab을 **오른쪽 클릭하고 '열기'를 선택한 뒤 다시 '열기'** 를 누릅니다.
@@ -57,11 +61,28 @@ TubeGrab은 Swift와 SwiftUI로 만든 macOS용 영상·음악 다운로더입�
 
 **업데이트**: 새 `.dmg`를 다운로드한 뒤 TubeGrab을 응용 프로그램 폴더로 끌어 기존 버전을 교체하세요. 설정은 유지됩니다.
 
+### Windows
+
+1. [Releases](../../releases) 페이지에서 `TubeGrab-버전-Windows-x64-Setup.exe`를 다운로드합니다. 설치하고 싶지 않다면 `.zip`을 받아 압축을 풀고 `TubeGrab.exe`를 실행하세요.
+2. 설치 프로그램을 실행합니다. 현재 사용자 계정에만 설치되며 관리자 권한이 필요 없습니다.
+3. 코드 서명이 없으므로 'Windows의 PC 보호' 창이 나타나면 **추가 정보** 를 누른 뒤 **실행** 을 누르세요.
+
+**필요한 환경**: 64비트 Windows 10(1809) 이상 또는 Windows 11. .NET을 따로 설치할 필요가 없습니다.
+
+**업데이트**: TubeGrab을 종료하고 새 설치 프로그램을 실행하세요. 설정은 유지됩니다.
+
+macOS 버전과 다른 점:
+
+- 단축키는 `Command` 대신 `Ctrl`을 사용합니다. 사이드바 접기는 `Ctrl Shift S`입니다.
+- 화질 개선은 그래픽 카드의 H.264 인코더(NVIDIA, Intel, AMD)를 사용하고, 없으면 CPU로 처리합니다.
+- 브라우저의 YouTube 로그인을 사용할 때는 **Firefox** 를 권장합니다. Windows의 Chrome과 Edge는 로그인 정보를 잠그고 암호화하므로 보통 다른 앱이 읽을 수 없습니다.
+
 ## 처음 사용할 때
 
 1. TubeGrab을 엽니다. 위쪽에 '처음 사용: 다운로드 도구가 필요합니다'가 보이면 **설치** 를 누르고 1~3분 기다립니다.
    - Homebrew가 있으면 `brew install yt-dlp ffmpeg deno`를 실행합니다.
    - Homebrew가 없으면 공식 릴리스 페이지에서 `~/Library/Application Support/TubeGrab/bin`으로 내려받습니다.
+   - Windows에서는 공식 릴리스 페이지에서 `%LOCALAPPDATA%\TubeGrab\bin`으로 다운로드합니다.
 2. **모양** 에서 화면 모드, 색상, 글자 크기를 고릅니다.
 3. **환경설정** 에서 언어와 저장 위치(기본값은 '다운로드' 폴더)를 고릅니다.
 
@@ -264,6 +285,43 @@ open Package.swift
 
 `dist/`에 `TubeGrab-1.1-macOS.dmg`, `TubeGrab-1.1-macOS.zip`, `SHA256SUMS.txt`가 만들어집니다(`dist/`는 git 대상이 아님). 앱의 업데이트 확인이 알려 줄 수 있도록 릴리스할 때마다 더 큰 버전 번호를 사용하세요.
 
+### Windows 버전
+
+코드는 `windows/`에 있으며 [.NET 10 SDK](https://dotnet.microsoft.com/download)가 필요합니다. 설치 프로그램을 만들려면 [NSIS 3](https://nsis.sourceforge.io/)도 필요합니다.
+
+실행:
+
+```bash
+dotnet run --project windows/TubeGrab
+```
+
+테스트(yt-dlp와 ffmpeg가 없으면 다운로드 테스트는 건너뜁니다):
+
+```bash
+dotnet test windows/TubeGrab.Tests
+```
+
+패키지 만들기. `dist/`에 설치 프로그램, `.zip`, `SHA256SUMS-Windows.txt`가 만들어집니다. 버전 번호는 macOS 버전과 같게 하세요:
+
+```powershell
+./windows/scripts/package.ps1 1.0
+```
+
+```text
+windows/
+  TubeGrab/Core/                설정, 번역, 데이터 형식, 화면 갱신 방식
+  TubeGrab/Services/            yt-dlp, ffmpeg, 재생목록, 가사, 다운로드
+  TubeGrab/Media/               영상과 미리듣기 플레이어(libVLC)
+  TubeGrab/UI/                  테마, 공통 구성 요소, 메인 창
+  TubeGrab/Pages/               각 페이지
+  TubeGrab/Assets/              번역, 도움말, 아이콘, 글꼴
+  TubeGrab.Tests/               기능과 화면 테스트
+  installer/                    설치 프로그램
+  scripts/                      패키지와 설치 테스트
+```
+
+`windows/` 변경을 푸시하면 GitHub Actions가 Windows에서 테스트와 패키지 작업을 하고 실제로 한 번 설치해 실행합니다. 설치 파일은 해당 실행의 Artifacts에서 받을 수 있습니다.
+
 ### 앱 아이콘 바꾸기
 
 새 이미지를 `assets/logo-source.png`로 저장하고(배경은 상관없음. 둥근 사각형을 자동으로 찾아 배경과 빛 번짐을 제거) 다음을 실행합니다.
@@ -325,6 +383,8 @@ Sources/TubeGrab/
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Unlicense | 영상 분석과 다운로드 |
 | [FFmpeg](https://ffmpeg.org/) | LGPL / GPL | 오디오·영상 처리 |
 | [Deno](https://deno.com/) | MIT | yt-dlp의 JavaScript 런타임 |
+| [Avalonia](https://avaloniaui.net/) | MIT | Windows 버전 화면 |
+| [libVLC](https://www.videolan.org/vlc/libvlc.html) · [LibVLCSharp](https://code.videolan.org/videolan/LibVLCSharp) | LGPL | Windows 버전 플레이어 |
 | [LRCLIB](https://lrclib.net/) | 공개 데이터 | 가사 데이터베이스 |
 | iTunes Search API | Apple | 곡 정보 참고 |
 
