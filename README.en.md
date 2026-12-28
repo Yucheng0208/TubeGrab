@@ -2,9 +2,9 @@
 
 [繁體中文](README.md) | [简体中文](README.zh-Hans.md) | **English** | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-TubeGrab is a macOS video and music downloader built with Swift and SwiftUI. The interface is kept simple: paste a link or type a song name, pick your options, and download. It is an educational sample project showing how to wrap open-source tools such as yt-dlp and ffmpeg in an easy-to-use Mac app.
+TubeGrab is a video and music downloader for macOS and Windows. The interface is kept simple: paste a link or type a song name, pick your options, and download. It is an educational sample project showing how to wrap open-source tools such as yt-dlp and ffmpeg in an easy-to-use desktop app. The macOS version is built with Swift and SwiftUI.
 
-A **Windows version** (C# and Avalonia) with the same interface, features and version number is also available; see [Windows](#windows).
+The Windows version is built with C# and Avalonia, with the same interface, features and version number. Jump to installing on [macOS](#macos) or [Windows](#windows).
 
 > **Disclaimer**
 >
@@ -178,7 +178,7 @@ Expand **Audio tools** on New Download or Batch Download:
 
 ### Upscaling and aspect ratio (video)
 
-- **Enhance quality (upscale)**: enlarges 360p, 720p or 1080p to 1080p, 1440p or 4K with denoising and sharpening. This is classic image processing, not AI restoration, so it cannot recreate lost detail. It uses the Mac's hardware HEVC encoder and takes about 0.5 to 1 times the video length.
+- **Enhance quality (upscale)**: enlarges 360p, 720p or 1080p to 1080p, 1440p or 4K with denoising and sharpening. This is classic image processing, not AI restoration, so it cannot recreate lost detail. It uses the hardware HEVC encoder on macOS and H.264 on Windows, and takes about 0.5 to 1 times the video length.
 - **Aspect ratio**: original, 16:9, 9:16, 1:1, 4:3, 4:5, 21:9. When the ratio differs from the original, the picture is never stretched; fill the extra space with **Black bars**, **White bars**, **Blurred** (blurred video) or **Blurred cover**, or choose **Crop to fill** (no bars, but the edges are cut off).
 
 ### Downloading lyrics
@@ -194,9 +194,9 @@ Lyrics come from the open LRCLIB database and are matched in both Traditional an
 - **Mode**: system, light or dark.
 - **Color theme**: 7 presets, or **Custom colors** with two colors of your choice; turn **Use gradient** on or off and pick the gradient direction.
 - **Font**, **Text size**, **Button size**, **Bold text**.
-- **Interface scale**: 80% to 150%, also with `Command +`, `Command -` and `Command 0`.
+- **Interface scale**: 80% to 150%, also with `Command +`, `Command -` and `Command 0` (`Ctrl` on Windows).
 - **Scale with window size**: text and buttons grow as the window gets larger.
-- Collapse or expand the sidebar with the toolbar button or `Control Command S`.
+- Collapse or expand the sidebar with the toolbar button or `Control Command S` (`Ctrl Shift S` on Windows).
 
 ### Preferences
 
@@ -205,6 +205,7 @@ Lyrics come from the open LRCLIB database and are matched in both Traditional an
 - **External tools**: paths to yt-dlp and ffmpeg; **Auto-detect** installs them if missing; **Update yt-dlp**.
 - **YouTube sign-in**: if you see "Sign in to confirm you're not a bot", turn on **Use my browser's YouTube sign-in**.
   - If it says macOS isn't letting TubeGrab read the browser's data, click **Open System Settings**, add TubeGrab under Full Disk Access, turn it on, and reopen the app.
+  - On Windows, choose **Firefox** if you can. If the data can't be read, fully close that browser and click **Check again**; Chrome and Edge may still be unreadable.
   - Or choose **cookies.txt file** and select a cookies.txt exported with a browser extension (treat this file like your login and don't share it).
 - **KKBOX Open API** and **Spotify API** (optional).
 
@@ -219,7 +220,7 @@ Lyrics come from the open LRCLIB database and are matched in both Traditional an
 YouTube is temporarily asking for verification because of too many requests. Wait a few minutes, click **Update yt-dlp** in Preferences, or turn on **Use my browser's YouTube sign-in**.
 
 **"could not find chrome cookies database"**
-macOS isn't letting TubeGrab read the browser's data. Follow the Full Disk Access steps in Preferences, or use a cookies.txt file instead.
+On macOS, the system isn't letting TubeGrab read the browser's data. Follow the Full Disk Access steps in Preferences, or use a cookies.txt file instead. On Windows, choose Firefox or a cookies.txt file.
 
 **An MP4 won't open in QuickTime**
 4K videos usually only exist in VP9 or AV1. Choose 1080p or lower, or use MKV with [IINA](https://iina.io).

@@ -2,9 +2,9 @@
 
 [繁體中文](README.md) | **简体中文** | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
-TubeGrab 是一个用 Swift 与 SwiftUI 制作的 macOS 视频与音乐下载工具。介面设计得很简单：粘贴链接或输入歌名，选一选就能下载。这是一个教学范例项目，示范如何把 yt-dlp、ffmpeg 等开源工具包装成好用的 Mac App。
+TubeGrab 是一个可在 macOS 与 Windows 使用的视频与音乐下载工具。介面设计得很简单：粘贴链接或输入歌名，选一选就能下载。这是一个教学范例项目，示范如何把 yt-dlp、ffmpeg 等开源工具包装成好用的桌面 App。macOS 版使用 Swift 与 SwiftUI。
 
-同一个版本号也提供 **Windows 版**（C# 与 Avalonia），介面与功能和 macOS 版相同，请看 [Windows 安装方式](#windows)。
+Windows 版使用 C# 与 Avalonia，界面、功能与版本号都和 macOS 版相同。请直接看 [macOS 安装方式](#macos) 或 [Windows 安装方式](#windows)。
 
 > **免责声明**
 >
@@ -178,7 +178,7 @@ TubeGrab 是一个用 Swift 与 SwiftUI 制作的 macOS 视频与音乐下载工
 
 ### 画质提升与画面比例（视频）
 
-- **画质提升**：把 360p、720p、1080p 放大到 1080p、1440p 或 4K，并降噪、锐化。这是传统影像处理，不是 AI 还原，无法生出原本没有的细节。使用 Mac 硬件 HEVC 编码，处理时间约为视频时长的 0.5 到 1 倍。
+- **画质提升**：把 360p、720p、1080p 放大到 1080p、1440p 或 4K，并降噪、锐化。这是传统影像处理，不是 AI 还原，无法生出原本没有的细节。macOS 使用硬件 HEVC 编码，Windows 使用 H.264 编码；处理时间约为视频时长的 0.5 到 1 倍。
 - **画面比例**：原始、16:9、9:16、1:1、4:3、4:5、21:9。比例和原视频不同时，画面不会变形，空白处可选 **黑边**、**白边**、**模糊背景**、**雾化封面**；或选 **裁切填满**（没有边框，但会裁掉边缘）。
 
 ### 歌词下载
@@ -194,9 +194,9 @@ TubeGrab 是一个用 Swift 与 SwiftUI 制作的 macOS 视频与音乐下载工
 - **显示模式**：跟随系统、浅色、深色。
 - **主题配色**：7 种默认配色，或选 **自定义颜色** 挑两个颜色；可开关 **使用渐变** 并选渐变方向。
 - **字体**、**字体大小**、**按钮大小**、**粗体字**。
-- **界面比例**：80% 到 150%，也可用快捷键 `Command +`、`Command -`、`Command 0`。
+- **界面比例**：80% 到 150%，也可用快捷键 `Command +`、`Command -`、`Command 0`（Windows 用 `Ctrl`）。
 - **跟着窗口大小缩放**：窗口拉大时文字与按钮一起变大。
-- 侧栏可用工具列按钮或 `Control Command S` 收合与展开。
+- 侧栏可用工具列按钮或 `Control Command S`（Windows 为 `Ctrl Shift S`）收合与展开。
 
 ### 偏好设置
 
@@ -205,6 +205,7 @@ TubeGrab 是一个用 Swift 与 SwiftUI 制作的 macOS 视频与音乐下载工
 - **外部工具**：yt-dlp 与 ffmpeg 的路径；按 **自动检测**，找不到会自动安装；**更新 yt-dlp**。
 - **YouTube 登录**：遇到「Sign in to confirm you're not a bot」时，打开 **使用浏览器的 YouTube 登录**。
   - 若显示「macOS 不允许 TubeGrab 读取这个浏览器的数据」，按 **打开系统设置**，在「完全磁盘访问权限」加入 TubeGrab 并打开开关，再重新打开 App。
+  - Windows：建议选 **Firefox**。若显示读不到数据，请完全关闭该浏览器后点 **重新检查**；Chrome 与 Edge 仍可能读不到。
   - 或选 **cookies.txt 文件**，用浏览器扩展导出后选择该文件（这个文件等同你的登录状态，请勿分享）。
 - **KKBOX Open API**、**Spotify API**（选填）。
 
@@ -219,7 +220,7 @@ TubeGrab 是一个用 Swift 与 SwiftUI 制作的 macOS 视频与音乐下载工
 YouTube 暂时要求验证（短时间内使用太多次）。请等几分钟、到「偏好设置」按 **更新 yt-dlp**，或打开 **使用浏览器的 YouTube 登录**。
 
 **出现「could not find chrome cookies database」**
-macOS 不允许 TubeGrab 读取浏览器数据。请依「偏好设置」中的步骤允许「完全磁盘访问权限」，或改用 cookies.txt 文件。
+在 macOS 上，表示系统不允许 TubeGrab 读取浏览器数据。请依「偏好设置」中的步骤允许「完全磁盘访问权限」，或改用 cookies.txt 文件。在 Windows 上，请改选 Firefox 或 cookies.txt 文件。
 
 **MP4 在 QuickTime 打不开**
 4K 视频通常只有 VP9 或 AV1 编码。请选 1080p 以下，或改用 MKV 搭配 [IINA](https://iina.io) 播放。
