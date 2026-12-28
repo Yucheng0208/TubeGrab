@@ -10,6 +10,10 @@ on:
       version:
         description: Version number
         default: "1.0"
+      release:
+        description: Upload the files to the existing release v<version>
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -66,3 +70,23 @@ jobs:
           path: |
             dist
             smoke.png
+
+  # Manual runs only: attach the files that just passed the tests to the release (never overwrites)
+  release:
+    if: github.event_name == 'workflow_dispatch' && inputs.release
+    needs: [test, package]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: TubeGrab-Windows-x64
+      - name: Upload to the release
+        run: |
+          cd dist
+          sha256sum -c SHA256SUMS-Windows.txt
+          gh release upload "v$APP_VERSION" "TubeGrab-$APP_VERSION-Windows-x64-Setup.exe" "TubeGrab-$APP_VERSION-Windows-x64.zip" SHA256SUMS-Windows.txt -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

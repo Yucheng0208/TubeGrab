@@ -39,5 +39,7 @@ $v = ($Version -split "[^0-9]+" | Where-Object { $_ }) + @("0", "0", "0", "0")
     "-DICON=$root/windows/TubeGrab/Assets/AppIcon.ico" "-DOUTPUT=$dist/$name-Setup.exe" "$root/windows/installer/TubeGrab.nsi"
 Check "makensis"
 
-Get-ChildItem $dist -Filter "$name*" | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content "$dist/SHA256SUMS-Windows.txt"
+# 用 LF 換行，sha256sum -c 才讀得懂
+$sums = Get-ChildItem $dist -Filter "$name*" | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)`n" }
+[IO.File]::WriteAllText("$dist/SHA256SUMS-Windows.txt", -join $sums)
 Get-ChildItem $dist | Format-Table Name, @{ n = "MB"; e = { [math]::Round($_.Length / 1MB, 1) } }
