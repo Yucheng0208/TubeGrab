@@ -28,7 +28,7 @@ VIAddVersionKey /LANG=1033 "LegalCopyright" "Copyright (c) 2026 Yu-Cheng Chang. 
 !define MUI_FINISHPAGE_RUN "$INSTDIR\TubeGrab.exe"
 
 !insertmacro MUI_PAGE_WELCOME
-!insertmacro MUI_PAGE_LICENSE "${SOURCE}/LICENSE.txt"
+!insertmacro MUI_PAGE_LICENSE "${SOURCE}\LICENSE.txt"
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
@@ -81,7 +81,7 @@ Section
   ; 只清掉舊版程式自己的資料夾，使用者另外放的檔案不動
   RMDir /r "$INSTDIR\libvlc"
   SetOutPath "$INSTDIR"
-  File /r "${SOURCE}/*"
+  File /r "${SOURCE}\*"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateShortcut "$SMPROGRAMS\${APP}.lnk" "$INSTDIR\TubeGrab.exe"
   WriteRegStr HKCU "Software\${APP}" "InstallDir" "$INSTDIR"
