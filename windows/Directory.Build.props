@@ -1,0 +1,11 @@
+<Project>
+  <!-- 版本號與 macOS 版相同（scripts/build-app.sh 的預設值）；發佈時用 /p:AppVersion=x.y 指定 -->
+  <PropertyGroup>
+    <AppVersion Condition="'$(AppVersion)' == ''">1.0</AppVersion>
+    <AppBuild Condition="'$(AppBuild)' == ''">1</AppBuild>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+</Project>

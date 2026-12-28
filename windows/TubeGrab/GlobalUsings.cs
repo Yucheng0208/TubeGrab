@@ -1,0 +1,17 @@
+global using System.Globalization;
+global using System.Text;
+global using System.Text.Json;
+global using System.Text.Json.Nodes;
+global using System.Text.RegularExpressions;
+global using Avalonia;
+global using Avalonia.Controls;
+global using Avalonia.Layout;
+global using Avalonia.Media;
+global using Avalonia.Threading;
+global using TubeGrab.Core;
+global using TubeGrab.Services;
+global using TubeGrab.Media;
+global using TubeGrab.UI;
+global using static TubeGrab.Core.Globals;
+global using static TubeGrab.UI.Ui;
+global using Spinner = TubeGrab.UI.Spinner;

@@ -1,0 +1,68 @@
+name: Windows
+
+on:
+  push:
+    paths: ["windows/**", "assets/**", "logos/**", ".github/workflows/windows.yml"]
+  pull_request:
+    paths: ["windows/**", "assets/**", "logos/**", ".github/workflows/windows.yml"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version number
+        default: "1.0"
+
+permissions:
+  contents: read
+
+env:
+  APP_VERSION: ${{ inputs.version || '1.0' }}
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  AVALONIA_TELEMETRY_OPTOUT: 1
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      # The app's own installer downloads yt-dlp, ffmpeg and deno, then every feature runs with the real tools
+      - name: Test
+        run: dotnet test windows/TubeGrab.Tests --logger "console;verbosity=normal"
+        env:
+          TUBEGRAB_REQUIRE_TOOLS: 1
+          TUBEGRAB_SHOTS: ${{ github.workspace }}/shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: page-screenshots
+          path: shots
+
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the build number is the commit count
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Install NSIS
+        shell: pwsh
+        run: if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis -y --no-progress }
+      - name: Package
+        shell: pwsh
+        run: ./windows/scripts/package.ps1 $env:APP_VERSION
+      - name: Install, start and uninstall
+        shell: pwsh
+        run: ./windows/scripts/smoke-test.ps1 $env:APP_VERSION
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TubeGrab-Windows-x64
+          path: |
+            dist
+            smoke.png

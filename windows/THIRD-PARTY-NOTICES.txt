@@ -1,0 +1,24 @@
+TubeGrab for Windows - Third-party notices
+==========================================
+
+This package contains the following components, each under its own license
+(full license texts are in the "licenses" folder):
+
+- .NET runtime (MIT) - https://github.com/dotnet/runtime
+- Avalonia (MIT), Copyright (c) AvaloniaUI OÜ - https://github.com/AvaloniaUI/Avalonia
+- SkiaSharp / Skia (MIT / BSD-3-Clause), HarfBuzzSharp / HarfBuzz (MIT) - https://github.com/mono/SkiaSharp
+- ANGLE (BSD-3-Clause) - https://chromium.googlesource.com/angle/angle
+- VLC / libVLC 3 and its plugins (LGPL-2.1-or-later; some plugins GPL-2.0-or-later), Copyright (c) VideoLAN
+  Unmodified binaries from the "VideoLAN.LibVLC.Windows" NuGet package.
+  Source code: https://code.videolan.org/videolan/vlc
+  The libraries are separate files in the "libvlc" folder and can be replaced by your own build.
+- LibVLCSharp (LGPL-2.1-or-later) - https://code.videolan.org/videolan/LibVLCSharp
+- Fluent UI System Icons (MIT), Copyright (c) Microsoft Corporation - https://github.com/microsoft/fluentui-system-icons
+- Nunito font (SIL Open Font License 1.1), Copyright 2014 The Nunito Project Authors - https://github.com/googlefonts/nunito
+- OpenCC dictionaries (Apache License 2.0) - https://github.com/BYVoid/OpenCC
+
+Not included, downloaded on request from their official release pages:
+
+- yt-dlp (Unlicense) - https://github.com/yt-dlp/yt-dlp
+- FFmpeg (GPL build) - https://github.com/yt-dlp/FFmpeg-Builds
+- Deno (MIT) - https://github.com/denoland/deno

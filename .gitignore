@@ -65,3 +65,8 @@ fastlane/test_output
 build/
 .DS_Store
 dist/
+
+# Windows version (.NET)
+windows/**/bin/
+windows/**/obj/
+.vs/
